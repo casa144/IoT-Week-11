@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Face Recognition Bot",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": -134.8,
+      "left": 192,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "ir",
+      "top": 35,
+      "left": -163.2,
+      "attrs": { "color": "green", "label": "Sensor IR (orang di depan)", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "face",
+      "top": -116.5,
+      "left": -96.2,
+      "attrs": { "label": "Wajah: Malvin | Naufal | Asing" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "flash",
+      "top": 178.8,
+      "left": -130.6,
+      "attrs": { "color": "white", "label": "Flash (IO4)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 224.75,
+      "left": -76.8,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "servo:PWM", "esp:14", "orange", [ "h-38.4", "v240", "h-163.2" ] ],
+    [ "servo:V+", "esp:5V", "red", [ "h-48", "v297.6", "h-153.6" ] ],
+    [ "servo:GND", "esp:GND.2", "black", [ "h-28.8", "v134.4" ] ],
+
+    [ "ir:1.r", "esp:13", "green", [ "h29", "v67.2" ] ],
+    [ "ir:2.r", "esp:GND.1", "black", [ "h19.4", "v86.6" ] ],
+
+    [ "face:SIG", "esp:34", "violet", [ "v38.4", "h76.4", "v67.2" ] ],
+    [ "face:VCC", "esp:3V3", "red", [ "v28.8", "h104.4" ] ],
+    [ "face:GND", "esp:GND.1", "black", [ "v19.2", "h-28.8", "v240" ] ],
+
+    [ "esp:4", "r1:2", "white", [ "h19.2", "v86.4", "h-153.6" ] ],
+    [ "r1:1", "flash:A", "white", [ "h0" ] ],
+    [ "flash:C", "esp:GND.1", "black", [ "v19.2", "h96", "v-86.4" ] ]
+  ],
+  "dependencies": {}
+}
